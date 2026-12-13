@@ -114,47 +114,58 @@ body:not(.driving) .touch-right [data-hold="Space"],.driving .touch-right [data-
 .pause-bars{display:inline-block;width:10px;height:12px;border-left:3px solid;border-right:3px solid;vertical-align:middle}
 @media(max-height:470px){.indoors .hud-bottom{position:absolute;right:16px;top:52px;bottom:auto;padding:0}.indoors #prompt{bottom:8%}}
 
+.menu-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;font-size:.85rem;color:var(--paper)}
+.language-choice{display:flex;align-items:center;gap:8px}
+.language-choice select{font:inherit;color:inherit;background:#222b20;border:1px solid #707562;border-radius:2px;min-height:36px;padding:3px 6px}
+.language-choice select:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+.menu-links a{text-decoration-color:var(--orange);text-underline-offset:3px}
 </style>
 </head>
 <body>
-<canvas id="world" aria-label="Top-down view of Nové Město"></canvas>
+<canvas id="world" data-i18n-label aria-label="Top-down view of Nové Město"></canvas>
 <main id="menu">
   <div class="menu-content">
-    <div class="kicker">Nové Město, Czech Republic</div>
+    <div class="kicker" data-i18n>Nové Město, Czech Republic</div>
     <h1>Jičín<span>Zombie Survival</span></h1>
-    <p class="intro">Scavenge the streets, keep your wheels running, and survive the waves after dark.</p>
+    <p class="intro" data-i18n>Scavenge the streets, keep your wheels running, and survive the waves after dark.</p>
     <section aria-labelledby="rosterLabel">
-      <div class="eyebrow" id="rosterLabel" style="margin-bottom:6px">Choose a survivor</div>
+      <div class="eyebrow" id="rosterLabel" style="margin-bottom:6px" data-i18n>Choose a survivor</div>
       <div id="roster"></div>
       <div id="classDetail">Opening the map…</div>
     </section>
-    <div class="menu-actions"><button class="primary" id="start" disabled>Begin survival</button><button class="secondary" id="settings" disabled>Settings</button><button class="secondary" id="mapMenu" disabled>Field map</button></div>
-    <div class="controls"><span class="key">W/S</span> Forward / back &nbsp; <span class="key">A/D</span> Strafe or turn &nbsp; <span class="key">MOUSE</span> Face / fire &nbsp; <span class="key">E</span> Interact &nbsp; <span class="key">SPACE</span> Brake<br><span class="key">1–5</span> Weapons &nbsp; <span class="key">R</span> Reload &nbsp; <span class="key">H</span> Heal &nbsp; <span class="key">I</span> Inventory &nbsp; <span class="key">ESC</span> Pause &nbsp; <span class="key">M</span> Field map</div>
+    <div class="menu-actions"><button class="primary" id="start" disabled data-i18n>Begin survival</button><button class="secondary" id="settings" disabled data-i18n>Settings</button><button class="secondary" id="mapMenu" disabled data-i18n>Field map</button></div>
+    <div class="menu-links">
+      <div class="language-choice"><label for="language" data-i18n>Language</label>
+        <select id="language"><option value="en" lang="en">English</option><option value="cs" lang="cs">Čeština</option></select>
+      </div>
+      <a href="https://github.com/kebbskykebab-design/jicin-zombie-survival" target="_blank" rel="noopener" data-i18n>Repository on GitHub</a>
+    </div>
+    <div class="controls"><span class="key">W/S</span> <span data-i18n>Forward / back</span> &nbsp; <span class="key">A/D</span> <span data-i18n>Strafe or turn</span> &nbsp; <span class="key" data-i18n>MOUSE</span> <span data-i18n>Face / fire</span> &nbsp; <span class="key">E</span> <span data-i18n>Interact</span> &nbsp; <span class="key" data-i18n>SPACE</span> <span data-i18n>Brake</span><br><span class="key">1–5</span> <span data-i18n>Weapons</span> &nbsp; <span class="key">R</span> <span data-i18n>Reload</span> &nbsp; <span class="key">H</span> <span data-i18n>Heal</span> &nbsp; <span class="key">I</span> <span data-i18n>Inventory</span> &nbsp; <span class="key">ESC</span> <span data-i18n>Pause</span> &nbsp; <span class="key">M</span> <span data-i18n>Field map</span></div>
   </div>
 </main>
-<section id="hud" aria-label="Game status" hidden>
+<section id="hud" data-i18n-label aria-label="Game status" hidden>
   <div class="hud-top">
     <div class="hud-box status">
-      <div class="status-row"><span class="label">Health</span><span class="readout" id="healthText"></span></div><div class="meter"><span id="healthBar"></span></div>
-      <div class="status-row"><span class="label">Armor</span><span class="readout" id="armorText"></span></div><div class="meter armor"><span id="armorBar"></span></div>
-      <div id="vehicleHud" hidden><div class="status-row"><span class="label">Vehicle</span><span class="readout" id="vehicleText"></span></div><div class="meter armor"><span id="vehicleBar"></span></div></div>
+      <div class="status-row"><span class="label" data-i18n>Health</span><span class="readout" id="healthText"></span></div><div class="meter"><span id="healthBar"></span></div>
+      <div class="status-row"><span class="label" data-i18n>Armor</span><span class="readout" id="armorText"></span></div><div class="meter armor"><span id="armorBar"></span></div>
+      <div id="vehicleHud" hidden><div class="status-row"><span class="label" data-i18n>Vehicle</span><span class="readout" id="vehicleText"></span></div><div class="meter armor"><span id="vehicleBar"></span></div></div>
     </div>
     <div class="hud-box wave-box"><div class="label" id="phase"></div><div class="readout" id="timer"></div></div>
-    <div class="mini-group"><button class="hud-box mini-panel" id="mapHud" aria-label="Open field map"><canvas id="mini" width="180" height="145" aria-label="Minimap"></canvas><span class="mini-caption"><span>N ↑</span><span id="street">NOVÉ MĚSTO</span></span></button><button class="square" id="pause" aria-label="Pause game"><span class="pause-bars" aria-hidden="true"></span></button></div>
+    <div class="mini-group"><button class="hud-box mini-panel" id="mapHud" data-i18n-label aria-label="Open field map"><canvas id="mini" width="180" height="145" data-i18n-label aria-label="Minimap"></canvas><span class="mini-caption"><span>N ↑</span><span id="street">NOVÉ MĚSTO</span></span></button><button class="square" id="pause" data-i18n-label aria-label="Pause game"><span class="pause-bars" aria-hidden="true"></span></button></div>
   </div>
   <div id="feedback"><div id="banner" hidden></div><div id="toast" role="status" hidden></div></div>
   <div id="prompt" hidden></div>
   <div class="hud-bottom">
-    <div class="hud-box"><div class="label">Scrap</div><div class="readout" id="cash"></div></div>
+    <div class="hud-box"><div class="label" data-i18n>Scrap</div><div class="readout" id="cash"></div></div>
     <div class="hud-box weapon-box"><div class="label" id="weaponLabel"></div><div class="readout" id="ammo"></div><div class="label" id="equipment"></div></div>
   </div>
 </section>
 <div id="touch" hidden>
   <div class="touch-left">
-    <button class="touch-button" style="grid-area:up" data-hold="KeyW" aria-label="Forward or accelerate">▲</button><button class="touch-button" style="grid-area:left" data-hold="KeyA" aria-label="Turn left">◄</button><button class="touch-button" style="grid-area:down" data-hold="KeyS" aria-label="Back or reverse">▼</button><button class="touch-button" style="grid-area:right" data-hold="KeyD" aria-label="Turn right">►</button>
+    <button class="touch-button" style="grid-area:up" data-hold="KeyW" data-i18n-label aria-label="Forward or accelerate">▲</button><button class="touch-button" style="grid-area:left" data-hold="KeyA" data-i18n-label aria-label="Turn left">◄</button><button class="touch-button" style="grid-area:down" data-hold="KeyS" data-i18n-label aria-label="Back or reverse">▼</button><button class="touch-button" style="grid-area:right" data-hold="KeyD" data-i18n-label aria-label="Turn right">►</button>
   </div>
   <div class="touch-right">
-    <button class="touch-button" data-hold="Fire">Fire</button><button class="touch-button" data-hold="Space">Brake</button><button class="touch-button" data-act="KeyE">Use</button><button class="touch-button" data-act="KeyR">Load</button><button class="touch-button" data-act="KeyI">Pack</button>
+    <button class="touch-button" data-hold="Fire" data-i18n>Fire</button><button class="touch-button" data-hold="Space" data-i18n>Brake</button><button class="touch-button" data-act="KeyE" data-i18n>Use</button><button class="touch-button" data-act="KeyR" data-i18n>Load</button><button class="touch-button" data-act="KeyI" data-i18n>Pack</button>
   </div>
 </div>
 <div id="overlay" hidden><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><div class="eyebrow" id="dialogKicker"></div><h2 id="dialogTitle"></h2><div id="dialogBody"></div><div class="dialog-actions" id="dialogActions"></div></section></div>
@@ -166,6 +177,375 @@ body:not(.driving) .touch-right [data-hold="Space"],.driving .touch-right [data-
 'use strict';
 
 const $ = id => document.getElementById(id);
+// Display strings only. Keep map source data, gameplay IDs and save data language-neutral.
+const CZECH = {
+  "Nové Město, Czech Republic": "Nové Město, Česká republika",
+  "Scavenge the streets, keep your wheels running, and survive the waves after dark.": "Prohledej ulice, udrž auto v chodu a přežij noční vlny zombie.",
+  "Choose a survivor": "Vyber si postavu",
+  "Opening the map…": "Načítá se mapa…",
+  "The embedded map could not be loaded. Reopen the original index.html file and try again.": "Vestavěnou mapu se nepodařilo načíst. Otevři znovu původní soubor index.html a zkus to znovu.",
+  "Begin survival": "Spustit hru",
+  "Settings": "Nastavení",
+  "Field map": "Mapa",
+  "Repository on GitHub": "Repozitář na GitHubu",
+  "Language": "Jazyk",
+  "Forward / back": "Vpřed / vzad",
+  "Strafe or turn": "Úkrok nebo otočení",
+  "MOUSE": "MYŠ",
+  "Face / fire": "Míření / střelba",
+  "Interact": "Použít",
+  "SPACE": "MEZERNÍK",
+  "Brake": "Brzdit",
+  "Weapons": "Zbraně",
+  "Reload": "Přebít",
+  "Heal": "Uzdravit se",
+  "Inventory": "Batoh",
+  "Pause": "Pauza",
+  "Health": "Zdraví",
+  "Armor": "Brnění",
+  "Vehicle": "Vozidlo",
+  "Scrap": "Šrot",
+  "Top-down view of Nové Město": "Pohled shora na Nové Město",
+  "Game status": "Stav hry",
+  "Open field map": "Otevřít mapu",
+  "Minimap": "Minimapa",
+  "Pause game": "Pozastavit hru",
+  "Forward or accelerate": "Vpřed nebo přidat plyn",
+  "Back or reverse": "Vzad nebo couvat",
+  "Turn left": "Otočit doleva",
+  "Turn right": "Otočit doprava",
+  "Fire": "Palba",
+  "Use": "Použít",
+  "Load": "Přebít",
+  "Pack": "Batoh",
+  "Scout": "Průzkumník",
+  "Tank": "Těžkooděnec",
+  "Engineer": "Technik",
+  "Light armor": "Lehké brnění",
+  "Heavy armor": "Těžké brnění",
+  "Field repairs": "Opravy v terénu",
+  "Outrun crowds and reposition quickly.": "Uteč davům a rychle měň pozici.",
+  "Absorb more hits with extra health and armor.": "Díky většímu zdraví a brnění vydržíš víc zásahů.",
+  "Repair kits restore more and apply faster. Upgrades cost 20% less.": "Opravné sady fungují rychleji a opraví víc. Vylepšení stojí o 20 % méně.",
+  "{0} HP · {1} armor cap · {2} m/s base pace": "{0} zdraví · nejvýš {1} brnění · základní rychlost {2} m/s",
+  "Pistol": "Pistole",
+  "SMG": "Samopal",
+  "Assault rifle": "Útočná puška",
+  "Heavy machine gun": "Těžký kulomet",
+  "Rocket launcher": "Raketomet",
+  "Utility van": "Dodávka",
+  "Rally coupe": "Závodní kupé",
+  "Survival on hold": "Přežití přerušeno",
+  "Paused": "Pauza",
+  "Wave {0} · {1} survived": "Vlna {0} · čas přežití {1}",
+  "Resume": "Pokračovat",
+  "Restart": "Hrát znovu",
+  "Main menu": "Hlavní menu",
+  "Signal lost": "Signál se ztratil",
+  "Run ended": "Konec hry",
+  "Survived {0} · Wave {1} · {2} scrap": "Čas přežití {0} · vlna {1} · {2} šrotu",
+  "Best survival time {0}": "Nejlepší čas přežití: {0}",
+  "Try again": "Zkusit znovu",
+  "Choose survivor": "Vybrat postavu",
+  "Jičín · Czechia": "Jičín · Česko",
+  "North-up town map showing your position, outposts and discoveries": "Mapa města se severem nahoře, s tvou polohou, stanovišti a objevy",
+  "North ↑  ·  Amber squares are trading posts. Pale green dots are discovered caches. The turquoise dot is you.": "Sever ↑ · Oranžové čtverečky jsou obchodní stanoviště, světle zelené tečky nalezené skrýše. Tyrkysová tečka jsi ty.",
+  "Blue squares are enterable shops.": "Modré čtverečky označují obchody, do kterých lze vstoupit.",
+  "Pinned · {0} ({1} m)": "Označeno · {0} ({1} m)",
+  "Verified business": "Ověřená provozovna",
+  "Generic game shop": "Fiktivní obchod",
+  "Radio beacon · {0} · {1} m away": "Rádiový maják · {0} · vzdálenost {1} m",
+  "{0} m above sea level": "{0} m n. m.",
+  "Back": "Zpět",
+  "Map sources": "Zdroje mapy",
+  "Cartography": "Kartografie",
+  "Dataset": "Datová sada",
+  "Playable distances are {0}% of the surveyed distances. The field map shows in-game metres.": "Herní vzdálenosti odpovídají {0} % zaměřených vzdáleností. Mapa zobrazuje herní metry.",
+  "Street furniture outside the mapped point data, roof finishes, parked cars, relief posts, caches and outbreak stories are fictional game scenery.": "Pouliční vybavení mimo zmapované body, povrchy střech, zaparkovaná auta, pomocná stanoviště, skrýše a příběhy o nákaze jsou fiktivní.",
+  "Back to map": "Zpět na mapu",
+  "Download source map data": "Stáhnout zdrojová data mapy",
+  "Shop directory": "Seznam obchodů",
+  "Choose a storefront to mark it on your map. Game interiors and stock are fictional.": "Vyber obchod a označ ho na mapě. Interiéry a zásoby jsou fiktivní.",
+  "Pin": "Označit",
+  "Corner store": "Večerka",
+  "Grocer": "Potraviny",
+  "Apothecary": "Lékárna",
+  "Hardware": "Železářství",
+  "Outfitter": "Outdoorové vybavení",
+  "Counter": "Pult",
+  "Your scrap": "Tvůj šrot",
+  "Stock and prices are fictional.": "Zásoby a ceny jsou fiktivní.",
+  "Permanent": "Trvalé",
+  "{0}/{1} in stock": "Skladem {0}/{1}",
+  "restock in {0}s outdoors": "doplnění za {0} s venku",
+  "{0} scrap": "{0} šrotu",
+  "Back to shop floor": "Zpět do prodejny",
+  "Confirm purchase": "Potvrdit nákup",
+  "Permanent · rank {0}/{1}": "Trvalé · úroveň {0}/{1}",
+  "For this run": "Pro tuto hru",
+  "Balance after purchase · {0} scrap": "Po nákupu zbude {0} šrotu",
+  "Cancel": "Zrušit",
+  "Buy for {0} scrap": "Koupit za {0} šrotu",
+  "Game preferences": "Předvolby hry",
+  "Sound effects": "Zvukové efekty",
+  "Enhanced visual effects": "Rozšířené grafické efekty",
+  "Touch controls": "Dotykové ovládání",
+  "Changing sun direction": "Proměnlivá poloha slunce",
+  "{0} equipment": "Výbava · {0}",
+  "{0}/{1} medkits · Carrying rank {2} · Movement rank {3} · {4} upgrade parts": "Lékárničky {0}/{1} · kapacita {2} · pohyblivost {3} · díly na vylepšení: {4}",
+  "{0} dmg · {1} DPS · {2} / {3} rounds · Mk {4}": "Poškození {0} · {1}/s · {2} / {3} nábojů · úroveň {4}",
+  "Available at supply stations": "K dostání na zásobovacích stanovištích",
+  "Equipped": "Vybaveno",
+  "Equip": "Vybavit",
+  "Close": "Zavřít",
+  "Use medkit": "Použít lékárničku",
+  "Remove signal jacket": "Sundat výstražnou bundu",
+  "Wear signal jacket": "Obléct výstražnou bundu",
+  "Repair vehicle ({0})": "Opravit vozidlo ({0})",
+  "Deploy barricade ({0})": "Postavit barikádu ({0})",
+  "Water boost {0}s": "Účinek vody: {0} s",
+  "Recovery {0}s": "Zotavení: {0} s",
+  "{0} purchased": "Zakoupeno: {0}",
+  "Medkit": "Lékárnička",
+  "Restores {0} health": "Obnoví {0} bodů zdraví",
+  "Armor plates": "Pláty brnění",
+  "Restores up to 38 armor": "Obnoví až 38 bodů brnění",
+  "Ammo crate": "Bedna s municí",
+  "{0} rounds": "Počet nábojů: {0}",
+  "Weapon upgrade": "Vylepšení zbraně",
+  "{0} · Mk {1} / 4 · +22% base damage": "{0} · úroveň {1} / 4 · +22 % základního poškození",
+  "part saves {0} scrap": "díl ušetří {0} šrotu",
+  "Mobility upgrade": "Vylepšení pohyblivosti",
+  "Rank {0} / 3 · +0.2 km/h walking speed": "Úroveň {0} / 3 · rychlost chůze +0,2 km/h",
+  "Capacity upgrade": "Větší kapacita batohu",
+  "Rank {0} / 3 · +2 medkits and 25% base reserve": "Úroveň {0} / 3 · +2 lékárničky a 25 % k základní zásobě munice",
+  "Vehicle repair": "Oprava vozidla",
+  "repair queued": "čeká na opravu",
+  "{0} / {1} integrity": "stav {0} / {1}",
+  "Bring a damaged vehicle close to the station": "Přivez poškozené vozidlo ke stanovišti",
+  "Vehicle repair queued": "Vozidlo čeká na opravu",
+  "{0}-round magazine · {1} damage per shot": "Zásobník: {0} nábojů · poškození na výstřel: {1}",
+  "Back to streets": "Zpět do ulic",
+  "Exit vehicle": "Vystoupit z vozidla",
+  "Wave {0} in {1}s": "Vlna {0} za {1} s",
+  "Wave {0} · {1}": "Vlna {0} · {1}",
+  "{0} · Mk {1}": "{0} · úroveň {1}",
+  "Reloading…": "Přebíjení…",
+  "I to open pack": "I: otevřít batoh",
+  "Medkits: {0}": "Lékárničky: {0}",
+  "Browse counter": "Nakoupit u pultu",
+  "Return to street": "Vrátit se na ulici",
+  "Shop floor": "Prodejna",
+  "Enter {0}": "Vstoupit do obchodu: {0}",
+  "Search {0}": "Prohledat: {0}",
+  "Drive {0}": "Nastoupit: {0}",
+  "Shoot to trigger alarm": "Výstřel spustí alarm",
+  "Radio beacon": "Rádiový maják",
+  "Wave {0}": "Vlna {0}",
+  "Hold the streets": "Udrž pozice v ulicích",
+  "Wave cleared": "Vlna odražena",
+  "+{0} scrap · resupply before the next wave": "+{0} šrotu · doplň zásoby před další vlnou",
+  "First-aid kit": "Sada první pomoci",
+  "Carry one medkit. Use it from your pack.": "Přidá jednu lékárničku. Použij ji z batohu.",
+  "{0}/{1} kits": "Sady: {0}/{1}",
+  "Field ration": "Polní dávka",
+  "Eat now to recover 18 health.": "Sněz ji hned a obnovíš 18 bodů zdraví.",
+  "{0}/{1} HP": "{0}/{1} zdraví",
+  "Drinking water": "Pitná voda",
+  "Adds 0.2 km/h to walking speed for 60 seconds of outdoor time.": "Na 60 sekund strávených venku zrychlí chůzi o 0,2 km/h.",
+  "{0}s active": "Zbývá {0} s",
+  "One boost at a time": "Jen jeden účinek najednou",
+  "Trail insoles": "Turistické vložky",
+  "Each rank adds 0.1 km/h to walking speed.": "Každá úroveň zrychlí chůzi o 0,1 km/h.",
+  "Recovery course": "Regenerační kúra",
+  "Regenerate up to 45 health over the next 45 seconds outdoors.": "Během příštích 45 sekund venku obnoví až 45 bodů zdraví.",
+  "One course at a time": "Jen jedna kúra najednou",
+  "Field conditioning": "Trénink odolnosti",
+  "Each rank adds 12 maximum health and fills those 12 points.": "Každá úroveň zvýší maximum zdraví o 12 bodů a rovnou je doplní.",
+  "Medic training": "Zdravotnický výcvik",
+  "Each rank adds 8 health to every medkit you use.": "Za každou úroveň lékárnička obnoví o 8 bodů zdraví víc.",
+  "Upgrade part": "Díl na vylepšení",
+  "Save 24 scrap on a weapon upgrade at a trading post.": "Ušetří 24 šrotu při vylepšení zbraně na obchodním stanovišti.",
+  "{0} parts held · shop limit 8": "Dílů v batohu: {0} · limit nákupu: 8",
+  "Roadside repair kit": "Sada na opravu auta",
+  "Use from your pack beside a damaged vehicle to restore up to 55 integrity.": "Použij ji z batohu vedle poškozeného vozidla. Obnoví až 55 bodů jeho stavu.",
+  "Folding barricade": "Skládací barikáda",
+  "Deploy from your pack. Stand within the marked area to absorb 28 damage for up to 45 seconds.": "Postav ji z batohu. Pokud stojíš ve vyznačené oblasti, pohltí 28 bodů poškození po dobu nejvýš 45 sekund.",
+  "{0}/2 carried": "V batohu: {0}/2",
+  "Barricade bracing": "Výztuha barikády",
+  "Each rank adds 18 damage capacity to newly deployed barricades.": "Za každou úroveň nová barikáda pohltí o 18 bodů poškození víc.",
+  "Reinforced vest": "Vyztužená vesta",
+  "Each rank adds 15 armor capacity and supplies 15 armor.": "Každá úroveň zvýší kapacitu brnění o 15 bodů a rovnou je doplní.",
+  "Chassis reinforcement": "Výztuha podvozku",
+  "Vehicles take 10% less damage per rank while you drive.": "Při řízení utrpí vozidlo za každou úroveň o 10 % méně poškození.",
+  "Pack extension": "Rozšíření batohu",
+  "Each rank adds one medkit slot. Stacks with trading-post capacity upgrades.": "Každá úroveň přidá místo na jednu lékárničku. Sčítá se s vylepšením kapacity z obchodního stanoviště.",
+  "Signal jacket": "Výstražná bunda",
+  "Unlock an ochre jacket for every survivor. Equip or remove it in your pack.": "Odemkne okrovou bundu pro všechny postavy. Oblékneš nebo sundáš ji v batohu.",
+  "Field optics": "Dalekohled",
+  "Each rank extends the distance at which you can spot an unobstructed cache by 20%.": "Každá úroveň o 20 % prodlouží vzdálenost, na kterou uvidíš nezakrytou skrýš.",
+  "Quick-access pouch": "Sumka s rychlým přístupem",
+  "Each rank shortens reload time by 8%.": "Každá úroveň zkrátí přebíjení o 8 %.",
+  "Rank {0}/{1}": "Úroveň {0}/{1}",
+  "Fully upgraded": "Maximální úroveň",
+  "Sold out": "Vyprodáno",
+  "At limit": "Dosažen limit",
+  "Need {0} scrap": "Chybí {0} šrotu",
+  "Rank changed. Review the current price.": "Úroveň se změnila. Zkontroluj aktuální cenu.",
+  "{0} purchased · −{1} scrap": "Zakoupeno: {0} · −{1} šrotu",
+  "device storage unavailable; active this session": "prohlížeč nemůže ukládat data; platí do zavření hry",
+  "Barricade deployed · stay inside the ring": "Barikáda postavena · zůstaň uvnitř kruhu",
+  "First-aid locker": "Skříňka první pomoci",
+  "A strip of white cotton marks the latch.": "Západku označuje proužek bílé bavlny.",
+  "Evacuation case": "Evakuační kufr",
+  "A bus ticket and a folded blanket lie beside the case.": "Vedle kufru leží jízdenka na autobus a složená deka.",
+  "Dead drop": "Tajná skrýš",
+  "Three chalk lines lead to a tin under a loose board.": "Tři křídové čáry vedou k plechovce pod uvolněným prknem.",
+  "Mechanic’s stash": "Mechanikova skrýš",
+  "Someone wrapped the spare parts in an oil-stained rag.": "Někdo zabalil náhradní díly do zaolejovaného hadru.",
+  "Common": "Běžný nález",
+  "Uncommon": "Méně běžný nález",
+  "Rare": "Vzácný nález",
+  "K. Vika Cache": "Skrýš K. Vika",
+  "Motor pool": "Garáž",
+  "Relief post": "Pomocné stanoviště",
+  "Trading post": "Obchodní stanoviště",
+  "rounds": "náboje",
+  "scrap": "šrot",
+  "armor": "brnění",
+  "medkit": "lékárnička",
+  "upgrade part": "díl na vylepšení",
+  "Collected {0}": "Sebráno: {0}",
+  "Pack full": "Batoh je plný",
+  "supplies stored here": "zbytek zásob zůstal ve skrýši",
+  "Gather supplies before the first wave": "Před první vlnou nasbírej zásoby",
+  "Find this weapon at a supply station": "Tuhle zbraň najdeš na zásobovacím stanovišti",
+  "Medkit used": "Lékárnička použita",
+  "Car alarm · nearby zombies may follow the sound": "Alarm auta · zvuk může přilákat okolní zombie",
+  "No room to get out": "Není místo k vystoupení",
+  "Radio beacon · {0} marked on map": "Rádiový maják · na mapě označeno: {0}",
+  "Medkit picked up": "Lékárnička sebrána",
+  "Out of ammunition": "Došla munice",
+  "{0} discovered · {1}": "Objeveno: {0} · {1}",
+  "{0} · added to field map": "{0} · přidáno na mapu",
+  "{0} repaired": "Opraveno: {0}",
+  "Vehicle destroyed": "Vozidlo zničeno",
+  "GROCERY": "POTRAVINY",
+  "CORNER STORE": "VEČERKA",
+  "PHARMACY": "LÉKÁRNA",
+  "HARDWARE": "ŽELEZÁŘSTVÍ",
+  "OUTFITTER": "VÝBAVA",
+  "FRESH": "ČERSTVÉ",
+  "PANTRY": "TRVANLIVÉ",
+  "COLD STORAGE": "CHLAZENÉ",
+  "SNACKS": "POCHUTINY",
+  "DRINKS": "NÁPOJE",
+  "FIRST AID": "PRVNÍ POMOC",
+  "CARE SUPPLIES": "PÉČE",
+  "TOOLS": "NÁŘADÍ",
+  "LUMBER": "ŘEZIVO",
+  "FASTENERS": "SPOJOVACÍ MATERIÁL",
+  "OUTERWEAR": "BUNDY",
+  "PACKS": "BATOHY",
+  "FIELD GEAR": "VÝBAVA DO TERÉNU",
+  "EXIT": "VÝCHOD",
+  "COUNTER": "PULT",
+  "pharmacy": "lékárna",
+  "supermarket": "supermarket",
+  "convenience store": "večerka",
+  "hardware": "železářství",
+  "department store": "obchodní dům",
+  "hospital pharmacy": "nemocniční lékárna",
+  "hardware store": "železářství",
+  "building supply store": "stavebniny",
+  "housewares store": "domácí potřeby",
+  "clothing retailer": "prodejna oděvů",
+  "Game doorway aligned to a walkable exterior façade; the exact public entrance is unavailable.": "Herní vchod je u přístupné fasády. Přesná poloha veřejného vchodu není známa.",
+  "Public main entrance node projected to the ČÚZK wall.": "Bod hlavního veřejného vstupu je promítnut na stěnu podle dat ČÚZK.",
+  "The region documents a public pharmacy entrance from Bolzanova and another from the hospital grounds. The game uses an approximate position along the Bolzanova frontage.": "Kraj uvádí veřejný vstup do lékárny z Bolzanovy ulice a další z areálu nemocnice. Hra používá přibližnou polohu na straně Bolzanovy ulice.",
+  "The municipal newsletter identifies Tylova as the public entrance, distinct from the Žižkovo náměstí windows. Exact door position on the Tylova wall is approximated.": "Městský zpravodaj uvádí veřejný vstup z Tylovy ulice, nikoli od výloh na Žižkově náměstí. Poloha dveří v Tylově ulici je přibližná.",
+  "OpenStreetMap shop feature": "Obchod v OpenStreetMap",
+  "Mapped address point": "Zmapovaný adresní bod",
+  "Czech Chamber of Pharmacists": "Česká lékárnická komora",
+  "SÚKL ePrescription registry": "Registr eReceptu SÚKL",
+  "European Databank historical listing and liquidation flag": "Historický záznam Evropské databanky a údaj o likvidaci",
+  "Firmy.cz different branch address": "Firmy.cz: adresa jiné pobočky",
+  "Hlídač státu registry mirror": "Hlídač státu: kopie registru",
+  "MAXi HiT store page": "Stránka prodejny MAXi HiT",
+  "Firmy.cz address and business type": "Firmy.cz: adresa a typ provozovny",
+  "Kaufland store locator": "Vyhledávač prodejen Kaufland",
+  "COOP store locator": "Vyhledávač prodejen COOP",
+  "BILLA official locator": "Oficiální vyhledávač prodejen BILLA",
+  "BILLA Husova 1058 branch listing": "Záznam pobočky BILLA na Husově 1058",
+  "Hradec Králové Region, public pharmacy frontage": "Královéhradecký kraj: veřejný vstup do lékárny",
+  "BENU branch locator": "Vyhledávač poboček BENU",
+  "Praktik Jičín business website": "Web prodejny Praktik Jičín",
+  "Živéobce.cz business listing": "Živéobce.cz: záznam provozovny",
+  "STAVMAT branch locator": "Vyhledávač poboček STAVMAT",
+  "Firmy.cz branch address": "Firmy.cz: adresa pobočky",
+  "ORION store locator": "Vyhledávač prodejen ORION",
+  "Jičín municipal lease, Tylova 813": "Nájemní smlouva města Jičín, Tylova 813",
+  "Jičín municipal newsletter, entrance on Tylova": "Jičínský zpravodaj: vstup z Tylovy ulice",
+  "KiK branch address list": "Seznam adres poboček KiK",
+  "Živéobce.cz branch directory": "Živéobce.cz: seznam poboček",
+  "Firmy.cz branch directory": "Firmy.cz: seznam poboček",
+  "JIP branch locator": "Vyhledávač poboček JIP",
+  "Municipal lease record": "Záznam městské nájemní smlouvy",
+  "Connected street and path geometry, highway classes, parks, land use, landmarks and amenities": "Propojená geometrie ulic a cest, třídy komunikací, parky, využití půdy, orientační body a vybavenost",
+  "Regional road comparison, supplemental road/path and railway centerlines, surface streams, water areas and vegetation": "Regionální porovnání silniční sítě, doplňkové osy silnic, cest a tratí, vodní toky, vodní plochy a vegetace",
+  "Authoritative public building outlines": "Oficiální obrysy budov z veřejného zdroje",
+  "Bare-earth elevation samples in metres above Baltic vertical datum (Bpv)": "Vzorky výšky terénu bez porostů a staveb v metrech v systému Balt po vyrovnání (Bpv)",
+  "Visual registration reference only; imagery is not distributed in the game": "Pouze podklad k vizuálnímu ověření polohy. Snímky nejsou součástí hry",
+  "Regional source layers transformed to north-up local transverse Mercator at two game units per metre, clipped and deduplicated. OpenStreetMap and ČÚZK provenance is retained per layer.": "Regionální vrstvy jsou převedeny do místního příčného Mercatorova zobrazení se severem nahoře a měřítkem dvě herní jednotky na metr. Byly oříznuty a zbaveny duplicit. Původ dat z OpenStreetMap a ČÚZK je zachován u každé vrstvy.",
+  "Road classes, named intersections and shared nodes use OpenStreetMap. ZABAGED supplements distinct connected paths and centerlines and confirms bridge or culvert clearance. The road display and collision retain gameplay widths.": "Třídy silnic, pojmenované křižovatky a sdílené uzly vycházejí z OpenStreetMap. ZABAGED doplňuje samostatné navazující cesty a jejich osy a potvrzuje průchodnost u mostů a propustků. Vykreslení silnic i kolize zachovávají herní šířky.",
+  "Building footprints originate with ČÚZK INSPIRE Buildings. Roof outlines remain intact over mapped pedestrian passages. Passage collision widths are gameplay adjustments.": "Půdorysy budov pocházejí z vrstvy ČÚZK INSPIRE Buildings. Obrysy střech zůstávají zachované i nad zmapovanými pěšími průchody. Šířky průchodů pro kolize jsou přizpůsobené hře.",
+  "Vegetation and land-use areas come from the attributed source layers. Tree rows marked as interpolated place procedural individual sprites along a geographically mapped ZABAGED alignment. Other decoration and loot are procedural.": "Vegetace a plochy podle využití vycházejí z uvedených zdrojových vrstev. U interpolovaných stromořadí hra rozmísťuje jednotlivé stromy podél linie ze ZABAGED. Ostatní dekorace a kořist jsou generované.",
+  "ČÚZK Orthophoto was used solely to visually cross-check landmarks, road corridors, water and building registration. No imagery is embedded.": "Ortofoto ČÚZK sloužilo výhradně k vizuálnímu ověření polohy dominant, komunikací, vodních prvků a budov. Hra žádné snímky neobsahuje.",
+  "Shop sites use public OpenStreetMap commercial tags matched to ČÚZK INSPIRE building footprints. Business identities and doorway confidence are documented per storefront. Game rooms, inventory and prices are fictional.": "Poloha obchodů vychází z veřejných údajů OpenStreetMap, přiřazených k půdorysům budov z ČÚZK INSPIRE. U každé provozovny je doložena její totožnost a míra jistoty polohy dveří. Interiéry, zásoby a ceny jsou fiktivní.",
+  "Road centerlines and public-access tags follow the cached regional OpenStreetMap extract and ZABAGED alignments. Sidewalk centerlines mapped independently in OSM retain their own geometry.": "Osy komunikací a údaje o veřejném přístupu odpovídají uloženému regionálnímu výřezu OpenStreetMap a liniím ZABAGED. Chodníky samostatně zmapované v OSM si zachovávají vlastní geometrii.",
+  "Road and sidewalk widths are metres. Explicit OSM width tags are retained. When widths are absent, road lanes or highway class provide estimates. Missing sidewalk tags do not establish whether a sidewalk exists.": "Šířky silnic a chodníků jsou v metrech. Výslovné údaje o šířce z OSM zůstávají zachovány. Chybějící šířky se odhadují podle pruhů nebo třídy komunikace. Chybějící údaj o chodníku neříká, zda chodník existuje.",
+  "Shop names, WGS84 source coordinates (longitude, latitude), address, and verification live in the shop source records. Store inventory, prices and interiors are fictional. An entrance identified only by its street frontage is approximated along that wall.": "Názvy obchodů, zdrojové souřadnice WGS84 (délka, šířka), adresy a ověření jsou v záznamech provozoven. Zásoby, ceny a interiéry jsou fiktivní. Je-li známá jen ulice, ze které se vstupuje, poloha vchodu na fasádě je přibližná.",
+  "ČÚZK ZABAGED Most records 18811 and 31517 provide measured bridge deck widths at Cidlina. Culvert line 18146 confirms a covered part of Valdický potok below the Dělnická sidewalk. The surveyed crossings adjust only water collision.": "Záznamy ČÚZK ZABAGED Most 18811 a 31517 uvádějí změřené šířky mostovek přes Cidlinu. Linie propustku 18146 potvrzuje zakrytý úsek Valdického potoka pod chodníkem v Dělnické ulici. Zaměřené přechody upravují pouze kolize s vodou.",
+  "Expanded world check": "Kontrola rozšířeného světa",
+  "Benchmark": "Test výkonu",
+  "Supply sites: {0} · Blocked: {1} · Disconnected: {2} · Quadrants covered: {3}/4.": "Zásobovací místa: {0} · zablokovaná: {1} · nepřístupná: {2} · pokryté kvadranty: {3}/4.",
+  "{0} · {1} zombies · {2} frames · {3} FPS average · {4} ms to enter · median {5} ms · p95 {6} ms · p99 {7} ms · longest frame {8} ms": "{0} · zombie: {1} · snímky: {2} · průměr {3} FPS · vstup {4} ms · medián {5} ms · p95 {6} ms · p99 {7} ms · nejdelší snímek {8} ms",
+  "{0} resident terrain chunks. The moving sample follows the street at the third site.": "Načtené části terénu: {0}. Vzorek v pohybu sleduje ulici u třetího stanoviště.",
+  "Return to menu": "Zpět do menu",
+  "{0} landmarks visited · {1} caches discovered": "Navštívená zajímavá místa: {0} · objevené skrýše: {1}"
+};
+const LANGUAGE_KEY = 'jicin-survival-language';
+let language = 'en';
+try { if (localStorage.getItem(LANGUAGE_KEY)==='cs') language='cs'; } catch { /* Optional storage. */ }
+const number = value => language==='cs' ? String(value).replace('.',',') : String(value);
+function t(english,...values) {
+  const pattern=language==='cs' && Object.hasOwn(CZECH,english)?CZECH[english]:english;
+  return values.length ? pattern.replace(/\{(\d+)\}/g,(_,i)=>values[Number(i)]) : pattern;
+}
+function stationName(station) {
+  if(language!=='cs')return station.name;
+  const separator=station.name.lastIndexOf(' · ');
+  return separator<0?t(station.name):station.name.slice(0,separator+3)+t(station.name.slice(separator+3));
+}
+const languagePicker=$('language');
+const staticText=[...document.querySelectorAll('[data-i18n]')].map(el=>[el,el.textContent]);
+const staticLabels=[...document.querySelectorAll('[data-i18n-label]')].map(el=>[el,el.getAttribute('aria-label')]);
+const openingMessage=$('classDetail').textContent;
+let onLanguageChange=()=>{$('classDetail').textContent=t(openingMessage);};
+function refreshLanguage() {
+  document.documentElement.lang=language;
+  languagePicker.value=language;
+  for(const [el,label] of staticText)el.textContent=t(label);
+  for(const [el,label] of staticLabels)el.setAttribute('aria-label',t(label));
+  onLanguageChange();
+}
+languagePicker.addEventListener('change',()=>{
+  language=languagePicker.value==='cs'?'cs':'en';
+  try { localStorage.setItem(LANGUAGE_KEY,language); } catch { /* The picker still works for this run. */ }
+  refreshLanguage();
+});
+refreshLanguage();
+
 const TAU = Math.PI * 2;
 const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
 const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
@@ -483,7 +863,7 @@ function solidOutsideOpenings(solid,start,end,r,covered) {
 
 class World {
   constructor(data) {
-    this.credits=data.sources.map(s=>({label:s.name,note:s.attribution+' · '+s.role+'.',links:[['Dataset',s.metadataUrl||s.url],[s.license,s.licenseUrl]]}));this.scenery=data.scenery;this.processing=data.processing || [];this.width=data.width;this.height=data.height;this.spawn=point(data.spawn);this.elevation=data.elevation;
+    this.credits=data.sources.map(s=>({label:s.name,attribution:s.attribution,role:s.role,links:[['Dataset',s.metadataUrl||s.url],[s.license,s.licenseUrl]]}));this.scenery=data.scenery;this.processing=data.processing || [];this.width=data.width;this.height=data.height;this.spawn=point(data.spawn);this.elevation=data.elevation;
     this.tileSize=96;this.tileBudget=42;this.tiles=new Map();
     this.shadowAngle=LIGHTING.shadowAngle;this.shadowX=Math.cos(this.shadowAngle);this.shadowY=Math.sin(this.shadowAngle);
     this.roadGrid=new Spatial(72);this.blocks=new Spatial(96);this.layers=new Spatial(this.tileSize);
@@ -1199,7 +1579,7 @@ class Controls {
     this.x=0; this.y=0; this.aimed=false;
     window.addEventListener('keydown',e=>{
       const focused=e.target?.tagName;
-      if (game.mode!=='play' && ['INPUT','BUTTON','A'].includes(focused) && e.code!=='Escape') return;
+      if (game.mode!=='play' && ['INPUT','BUTTON','A','SELECT'].includes(focused) && e.code!=='Escape') return;
       if (['Space','Tab','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code) &&
           game.mode==='play' && e.code!=='Tab') e.preventDefault();
       if (e.repeat) return;
@@ -1442,7 +1822,7 @@ class Horde {
     this.wave++; this.breakTime=null;
     this.remaining=Math.min(180,6+4*this.wave+Math.floor(this.wave**1.34));
     this.spawnTime=0;
-    game.announce('Wave '+this.wave,'Hold the streets');
+    game.announce(t('Wave {0}',this.wave),t('Hold the streets'));
     game.sound.play(105,.65,.16,'sawtooth');
   }
   occupied(p){
@@ -1501,7 +1881,7 @@ class Horde {
       if (this.breakTime===null) {
         const bonus=27+this.wave*7;
         target.cash+=bonus; this.breakTime=12;
-        game.announce('Wave cleared','+'+bonus+' scrap · resupply before the next wave');
+        game.announce(t('Wave cleared'),t('+{0} scrap · resupply before the next wave',bonus));
       }
       this.breakTime-=dt;
       if (this.breakTime<=0) this.next(game);
@@ -1573,24 +1953,24 @@ function upgrade(id,title,icon,price,description) {
 function supply(id,title,icon,price,description,stock,available,apply,capacity) {
   return {id,title,icon,price,description,stock,available,apply,capacity};
 }
-const basicKit=supply('kit','First-aid kit','✚',21,'Carry one medkit. Use it from your pack.',2,p=>p.heals<p.carrying,p=>p.heals++,p=>p.heals+'/'+p.carrying+' kits');
+const basicKit=supply('kit','First-aid kit','✚',21,'Carry one medkit. Use it from your pack.',2,p=>p.heals<p.carrying,p=>p.heals++,p=>t('{0}/{1} kits',p.heals,p.carrying));
 const STOCK={
   grocery:[
-    supply('ration','Field ration','▤',9,'Eat now to recover 18 health.',3,p=>p.hp<p.maxHP,p=>p.hp=Math.min(p.maxHP,p.hp+18),p=>Math.ceil(p.hp)+'/'+p.maxHP+' HP'),
-    supply('water','Drinking water','◒',13,'Adds 0.2 km/h to walking speed for 60 seconds of outdoor time.',2,p=>p.hydration<=0,p=>p.hydration=60,p=>p.hydration>0?Math.ceil(p.hydration)+'s active':'One boost at a time'),
+    supply('ration','Field ration','▤',9,'Eat now to recover 18 health.',3,p=>p.hp<p.maxHP,p=>p.hp=Math.min(p.maxHP,p.hp+18),p=>t('{0}/{1} HP',Math.ceil(p.hp),p.maxHP)),
+    supply('water','Drinking water','◒',13,'Adds 0.2 km/h to walking speed for 60 seconds of outdoor time.',2,p=>p.hydration<=0,p=>p.hydration=60,p=>p.hydration>0?t('{0}s active',Math.ceil(p.hydration)):t('One boost at a time')),
     basicKit,
     upgrade('stride','Trail insoles','➚',88,'Each rank adds 0.1 km/h to walking speed.')
   ],
   pharmacy:[
     basicKit,
-    supply('recovery','Recovery course','♥',32,'Regenerate up to 45 health over the next 45 seconds outdoors.',1,p=>p.recovery<=0,p=>p.recovery=45,p=>p.recovery>0?Math.ceil(p.recovery)+'s active':'One course at a time'),
+    supply('recovery','Recovery course','♥',32,'Regenerate up to 45 health over the next 45 seconds outdoors.',1,p=>p.recovery<=0,p=>p.recovery=45,p=>p.recovery>0?t('{0}s active',Math.ceil(p.recovery)):t('One course at a time')),
     upgrade('health','Field conditioning','♥',94,'Each rank adds 12 maximum health and fills those 12 points.'),
     upgrade('medicine','Medic training','✚',78,'Each rank adds 8 health to every medkit you use.')
   ],
   hardware:[
-    supply('parts','Upgrade part','⚙',17,'Save 24 scrap on a weapon upgrade at a trading post.',2,p=>p.parts<8,p=>p.parts++,p=>p.parts+' parts held · shop limit 8'),
-    supply('repair','Roadside repair kit','⚒',29,'Use from your pack beside a damaged vehicle to restore up to 55 integrity.',2,p=>p.repairs<2,p=>p.repairs++,p=>p.repairs+'/2 kits'),
-    supply('barrier','Folding barricade','▥',25,'Deploy from your pack. Stand within the marked area to absorb 28 damage for up to 45 seconds.',2,p=>p.barriers<2,p=>p.barriers++,p=>p.barriers+'/2 carried'),
+    supply('parts','Upgrade part','⚙',17,'Save 24 scrap on a weapon upgrade at a trading post.',2,p=>p.parts<8,p=>p.parts++,p=>t('{0} parts held · shop limit 8',p.parts)),
+    supply('repair','Roadside repair kit','⚒',29,'Use from your pack beside a damaged vehicle to restore up to 55 integrity.',2,p=>p.repairs<2,p=>p.repairs++,p=>t('{0}/{1} kits',p.repairs,2)),
+    supply('barrier','Folding barricade','▥',25,'Deploy from your pack. Stand within the marked area to absorb 28 damage for up to 45 seconds.',2,p=>p.barriers<2,p=>p.barriers++,p=>t('{0}/2 carried',p.barriers)),
     upgrade('brace','Barricade bracing','▥',65,'Each rank adds 18 damage capacity to newly deployed barricades.'),
     upgrade('armor','Reinforced vest','◇',92,'Each rank adds 15 armor capacity and supplies 15 armor.'),
     upgrade('vehicle','Chassis reinforcement','⚙',108,'Vehicles take 10% less damage per rank while you drive.')
@@ -1855,7 +2235,7 @@ class ShopInterior {
   }
   draw(renderer,game,stamp) {
     const {ctx,width,height,dpr}=renderer,p=game.player,v=this.view(renderer,p);
-    if (!this.scene) this.scene=this.prepare();
+    if (!this.scene || this.sceneLanguage!==language) { this.scene=this.prepare();this.sceneLanguage=language; }
     renderer.setLighting?.(game.seconds,game.save?.sunCycle);
     ctx.setTransform(dpr,0,0,dpr,0,0);
     ctx.fillStyle='#161c18';ctx.fillRect(0,0,width,height);
@@ -1873,7 +2253,7 @@ class ShopInterior {
       ctx.beginPath();ctx.ellipse(target.x,target.y,1.3,.6,0,0,TAU);ctx.stroke();
       ctx.globalAlpha=1;
     }
-    const sign=game.currentShop?.name || this.theme.label;
+    const sign=game.currentShop?.name || t(this.theme.label);
     ctx.save();ctx.scale(k,k);
     ctx.fillStyle=this.theme.palette[1];ctx.font='800 12px system-ui,sans-serif';
     ctx.textAlign='center';ctx.textBaseline='middle';
@@ -1910,12 +2290,12 @@ class ShopInterior {
     this.drawCounter(ctx);
     ctx.font='800 7.5px system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
     ctx.fillStyle='#343d31';
-    for (const [name,x,y] of theme.departments) ctx.fillText(name,x,y);
+    for (const [name,x,y] of theme.departments) ctx.fillText(t(name),x,y);
 
     const door=theme.door;
     ctx.fillStyle='#343f35';ctx.fillRect(door-16,h-32,32,18);
     ctx.fillStyle=highlight;ctx.fillRect(door-16,h-15,32,1.4);
-    ctx.fillStyle='#f4e5bc';ctx.fillText('EXIT',door,h-22);
+    ctx.fillStyle='#f4e5bc';ctx.fillText(t('EXIT'),door,h-22);
     ctx.fillStyle=highlight;ctx.fillRect(door-22,h-12,44,2);
 
     ctx.fillStyle='#2a3229';ctx.fillRect(w/2-105,13,210,20);
@@ -2072,7 +2452,7 @@ class ShopInterior {
     ctx.fillStyle='#69684d';ctx.fillRect(x+w-21,y+9,8,1);ctx.fillRect(x+w-21,y+11,5,1);
     ctx.fillStyle='#29352d';ctx.fillRect(counter.x-25,y+h-12,50,12);
     ctx.fillStyle='#f3e3bd';ctx.font='800 7.5px system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
-    ctx.fillText('COUNTER',counter.x,y+h-5.8);
+    ctx.fillText(t('COUNTER'),counter.x,y+h-5.8);
     ctx.fillStyle='#ece0ae70';ctx.fillRect(counter.x-17,y+h+11,34,1.1);
   }
   drawClerk(ctx,p) {
@@ -2198,9 +2578,9 @@ class Game {
     const p=this.player,level=item.perk?p.perks[item.id]:0,cap=PERK_LIMITS[item.id];
     const price=Math.round(item.price*(1+level*STORE_ECONOMY.rankMarkup));
     const stock=this.stock(this.currentShop,item);
-    const limit=item.perk?'Rank '+level+'/'+cap:item.capacity(p);
-    const reason=item.perk && level>=cap?'Fully upgraded':stock?.left===0?'Sold out':
-      !item.perk && !item.available(p)?'At limit':p.cash<price?'Need '+(price-p.cash)+' scrap':'';
+    const limit=item.perk?t('Rank {0}/{1}',level,cap):item.capacity(p);
+    const reason=item.perk && level>=cap?t('Fully upgraded'):stock?.left===0?t('Sold out'):
+      !item.perk && !item.available(p)?t('At limit'):p.cash<price?t('Need {0} scrap',price-p.cash):'';
     return {price,stock,level,limit,reason};
   }
   quote(item) {
@@ -2215,7 +2595,7 @@ class Game {
     const p=this.player,item=order.item;
     if(item.perk)this.syncPerks();
     const {reason,price,level,stock}=this.offer(item);
-    if(reason || price!==order.price || level!==order.level){this.receipt=reason || 'Rank changed. Review the current price.';this.open('market');return;}
+    if(reason || price!==order.price || level!==order.level){this.receipt=reason || t('Rank changed. Review the current price.');this.open('market');return;}
     p.cash-=price;
     let saved=true;
     if(item.perk) {
@@ -2226,7 +2606,7 @@ class Game {
     } else {
       item.apply(p);stock.left--;if(!stock.next)stock.next=this.seconds+STORE_ECONOMY.restockSeconds;
     }
-    this.receipt=item.title+' purchased · −'+price+' scrap'+(saved?'':' · device storage unavailable; active this session');
+    this.receipt=t('{0} purchased · −{1} scrap',t(item.title),price)+(saved?'':' · '+t('device storage unavailable; active this session'));
     this.sound.play(485,.13,.07);this.open('market');
   }
   syncPerks(){
@@ -2247,7 +2627,7 @@ class Game {
     const p=this.player;
     if(this.inside || p.vehicle || !p.barriers || this.barrier)return;
     p.barriers--;this.barrier={x:p.x,y:p.y,hp:28+18*p.perks.brace,until:this.seconds+45};
-    this.open('play');this.notify('Barricade deployed · stay inside the ring');
+    this.open('play');this.notify(t('Barricade deployed · stay inside the ring'));
   }
 
   placeStations() {
@@ -2290,12 +2670,12 @@ class Game {
       const taken=item.type==='ammo'?Math.min(item.amount,p.maxAmmo(p.weapon)-p.weapon.reserve):
         item.type==='armor'?Math.min(item.amount,p.maxArmor-p.armor):item.amount;
       if(taken>0 && this.pickup({type:item.type,amount:taken})) {
-        collected.push(Math.round(taken)+' '+LOOT_NAMES[item.type]);
+        collected.push(Math.round(taken)+' '+t(LOOT_NAMES[item.type]));
         if(taken<item.amount)remaining.push({...item,amount:item.amount-taken});
       } else remaining.push(item);
     }
     c.items=remaining;c.opened=remaining.length===0;c.lidAt=this.seconds;
-    this.announce(c.rarity+' · '+c.profile.name,(collected.length?'Collected '+collected.join(' + '):'Pack full')+(remaining.length?' · supplies stored here':''));
+    this.announce(t(c.rarity)+' · '+t(c.profile.name),(collected.length?t('Collected {0}',collected.join(' + ')):t('Pack full'))+(remaining.length?' · '+t('supplies stored here'):''));
     this.sound.play(132,.058,.043,'triangle',true);
     this.sound.play(395,.12,.032,'triangle',false,.05);
   }
@@ -2331,7 +2711,7 @@ class Game {
   }
   start() {
     this.reset(); this.sound.unlock(); this.open('play');
-    this.announce('K. Vika','Gather supplies before the first wave');
+    this.announce('K. Vika',t('Gather supplies before the first wave'));
   }
   open(mode) {
     if(mode==='menu' && this.inside){Object.assign(this.player,{x:this.currentShop.x,y:this.currentShop.y});this.inside=null;this.currentShop=null;}
@@ -2359,7 +2739,7 @@ class Game {
     if (this.mode!=='play') return;
     const p=this.player;
     if (/^(Digit|Numpad)[1-5]$/.test(code)) {
-      if (!p.equip(Number(code.at(-1))-1)) this.notify('Find this weapon at a supply station');
+      if (!p.equip(Number(code.at(-1))-1)) this.notify(t('Find this weapon at a supply station'));
     }
     if (code==='KeyR' && p.startReload()) this.sound.play(420,.11,.045);
     if (code==='KeyE') this.interact();
@@ -2372,7 +2752,7 @@ class Game {
     const p=this.player;
     if (p.heals===0 || p.hp>=p.maxHP) return false;
     p.heals--; p.hp=Math.min(p.maxHP,p.hp+p.healing);
-    this.sound.play(590,.23,.08); this.notify('Medkit used');
+    this.sound.play(590,.23,.08); this.notify(t('Medkit used'));
     return true;
   }
   triggerCarAlarm(car) {
@@ -2391,7 +2771,7 @@ class Game {
     this.carAlarm={car,targets,until:this.seconds+CAR_ALARM.duration,nextPulse:this.seconds+CAR_ALARM.pulseInterval};
     this.carAlarmNext=this.seconds+CAR_ALARM.cooldown;
     this.sound.play(710,.16,.09,'square');
-    this.notify('Car alarm · nearby zombies may follow the sound',3.8);
+    this.notify(t('Car alarm · nearby zombies may follow the sound'),3.8);
     return true;
   }
   tickCarAlarm() {
@@ -2494,7 +2874,7 @@ class Game {
       const id=this.nav.nearest(c.x,c.y);
       if (id>=0) [p.x,p.y]=this.nav.center(id);
       this.setVehicle(null);
-    } else this.notify('No room to get out');
+    } else this.notify(t('No room to get out'));
   }
   damagePlayer(damage) {
     const p=this.player;
@@ -2523,7 +2903,7 @@ class Game {
     this.cacheSignal={cache,until:this.seconds+85};
     this.sound.play(300,.12,.031,'triangle',true);
     this.sound.play(735,.14,.034,'sine',false,.12);
-    this.notify('Radio beacon · '+cache.profile.name+' marked on map',4);
+    this.notify(t('Radio beacon · {0} marked on map',t(cache.profile.name)),4);
   }
   groundFeedback(dt) {
     const p=this.player,car=p.vehicle,beat=Math.floor(p.walk/Math.PI);
@@ -2586,7 +2966,7 @@ class Game {
     const p=this.player;
     if (item.type==='parts') {p.parts+=item.amount;return true;}
     if (item.type==='scrap') { p.cash+=item.amount; return true; }
-    if (item.type==='medkit' && p.heals<p.carrying) { p.heals++; this.notify('Medkit picked up'); return true; }
+    if (item.type==='medkit' && p.heals<p.carrying) { p.heals++; this.notify(t('Medkit picked up')); return true; }
     if (item.type==='ammo' && p.weapon.reserve<p.maxAmmo(p.weapon)) {
       p.weapon.reserve=Math.min(p.maxAmmo(p.weapon),p.weapon.reserve+item.amount);
       return true;
@@ -2600,7 +2980,7 @@ class Game {
     const p=this.player, weapon=p.weapon, w=weapon.spec;
     if (p.cooldown>0 || p.reload>0 || p.vehicle) return;
     if (weapon.mag===0) {
-      if (!p.startReload()) { p.cooldown=.38; this.notify('Out of ammunition'); this.sound.play(60,.08,.06); }
+      if (!p.startReload()) { p.cooldown=.38; this.notify(t('Out of ammunition')); this.sound.play(60,.08,.06); }
       return;
     }
     const angle=p.angle+random(-w.spread,w.spread), dx=Math.cos(angle), dy=Math.sin(angle);
@@ -2684,16 +3064,16 @@ class Game {
       this.tickCacheSignal();
       this.misty=['reservoir','river','stream','wetland','wood','park','meadow','farmland'].includes(land?.kind);
       for(const c of this.caches) if(!c.seen && dist(c,p)<c.profile.range*(1+.2*p.perks.scout) && w.clearLine(p.x,p.y,c.x,c.y,.12)){
-        c.seen=true;this.lastCache=c;this.notify(c.profile.name+' discovered · '+c.profile.note,4);break;
+        c.seen=true;this.lastCache=c;this.notify(t('{0} discovered · {1}',t(c.profile.name),t(c.profile.note)),4);break;
       }
       const q=this.landmarks.find(l=>!l.seen && dist(l,p)<75);
-      if(q){q.seen=true;this.notify(q.name+' · added to field map',4);}
+      if(q){q.seen=true;this.notify(t('{0} · added to field map',q.name),4);}
     }
     this.bannerTime-=dt; this.toastTime-=dt; this.shake=Math.max(0,this.shake-dt*20);
     for (const car of this.vehicles) {
       if (car.repair>0 && this.seconds>=car.repair) {
         car.hp=Math.min(car.type.hp,car.hp+(p.kind.name==='Engineer'?116:82)); car.repair=0;
-        this.notify(car.type.name+' repaired');
+        this.notify(t('{0} repaired',t(car.type.name)));
       }
     }
     if (p.vehicle) {
@@ -2714,7 +3094,7 @@ class Game {
     this.horde.tick(dt,this); this.project(dt);
     if (p.vehicle && p.vehicle.hp<=0) {
       this.burst(p.x,p.y,'#e0955b',44,125); this.sound.play(52,.24,.24,'square',true);
-      this.leaveCar(true); p.hp=Math.max(0,p.hp-24); this.notify('Vehicle destroyed');
+      this.leaveCar(true); p.hp=Math.max(0,p.hp-24); this.notify(t('Vehicle destroyed'));
     }
     this.loot=this.loot.filter(item=>(p.vehicle?p.vehicle.clearance(item.x,item.y):dist(item,p)-PERSON_REACH_GAIN)>METRIC.pickupReach || !this.pickup(item));
     const ease=1-Math.exp(-dt*(p.vehicle?6:9));
@@ -2935,7 +3315,7 @@ class Renderer {
       ctx.save();ctx.translate(s.x,s.y-2.5);ctx.scale(1/this.playScale(),1/this.playScale());ctx.translate(-s.x,-s.y);
       ctx.textAlign='center';ctx.font='bold 11px system-ui';const w=ctx.measureText(s.name).width+10;
       ctx.fillStyle='#1b231bee';ctx.fillRect(s.x-w/2,s.y-19,w,12);
-      ctx.fillStyle='#f1e9d5';ctx.fillText(s.name,s.x,s.y-10);ctx.restore();
+      ctx.fillStyle='#f1e9d5';ctx.fillText(stationName(s),s.x,s.y-10);ctx.restore();
     }
   }
   light(ctx,x,y,r,color) {
@@ -3118,7 +3498,7 @@ class Interface {
     this.mini=$('mini').getContext('2d');
     this.choices=CLASSES.map((kind,i)=>{
       const card=node('button',undefined,'choice');
-      card.append(node('strong',kind.name),node('small',kind.role));
+      card.append(node('strong'),node('small'));
       card.addEventListener('click',()=>{game.selection=i;this.roster();});
       $('roster').append(card);return card;
     });
@@ -3141,8 +3521,12 @@ class Interface {
   roster() {
     for (let i=0;i<this.choices.length;i++) this.choices[i].setAttribute('aria-pressed',String(i===this.game.selection));
     const kind=CLASSES[this.game.selection], data=this.ui.classDetail;
-    data.replaceChildren(node('strong',kind.hp+' HP · '+kind.armor+' armor cap · '+BASE_WALK_MPS+' m/s base pace'),
-      node('br'),document.createTextNode(kind.trait));
+    for (const [i,card] of this.choices.entries()) {
+      card.children[0].textContent=t(CLASSES[i].name);
+      card.children[1].textContent=t(CLASSES[i].role);
+    }
+    data.replaceChildren(node('strong',t('{0} HP · {1} armor cap · {2} m/s base pace',kind.hp,kind.armor,number(BASE_WALK_MPS))),
+      node('br'),document.createTextNode(t(kind.trait)));
   }
   text(id,value) {
     const next=String(value);
@@ -3150,14 +3534,14 @@ class Interface {
   }
   bar(name,amount,max) { this.ui[name].style.width=clamp(amount/max*100,0,100).toFixed(2)+'%'; }
   button(text,fn,primary=false,parent=this.ui.dialogActions) {
-    const button=node('button',text,primary?'primary':'secondary');
+    const button=node('button',t(text),primary?'primary':'secondary');
     button.type='button';button.addEventListener('click',fn);parent.append(button);return button;
   }
   header(kicker,title) {
-    this.text('dialogKicker',kicker);this.text('dialogTitle',title);
+    this.text('dialogKicker',t(kicker));this.text('dialogTitle',t(title));
     this.ui.dialogBody.replaceChildren();this.ui.dialogActions.replaceChildren();
   }
-  paragraph(text) { this.ui.dialogBody.append(node('p',text)); }
+  paragraph(text) { this.ui.dialogBody.append(node('p',t(text))); }
   settings(from) { this.game.settingsFrom=from;this.game.open('settings'); }
   show(mode) {
     const g=this.game, u=this.ui, menu=mode==='menu', playing=mode==='play';
@@ -3171,7 +3555,7 @@ class Interface {
     switch (mode) {
       case 'pause':
         this.header('Survival on hold','Paused');
-        this.paragraph('Wave '+g.horde.wave+' · '+timeText(g.seconds)+' survived');
+        this.paragraph(t('Wave {0} · {1} survived',g.horde.wave,timeText(g.seconds)));
         this.button('Resume',()=>g.open('play'),true);
         this.button('Settings',()=>this.settings('pause'));
         this.button('Restart',()=>g.start());
@@ -3187,8 +3571,8 @@ class Interface {
       case 'settings': this.options(); break;
       case 'dead':
         this.header('Signal lost','Run ended');
-        this.paragraph('Survived '+timeText(g.seconds)+' · Wave '+g.horde.wave+' · '+g.player.cash+' scrap');
-        this.paragraph('Best survival time '+timeText(g.save.best));
+        this.paragraph(t('Survived {0} · Wave {1} · {2} scrap',timeText(g.seconds),g.horde.wave,g.player.cash));
+        this.paragraph(t('Best survival time {0}',timeText(g.save.best)));
         this.button('Try again',()=>g.start(),true);
         this.button('Choose survivor',()=>g.open('menu'));
         break;
@@ -3202,7 +3586,7 @@ class Interface {
     const g=this.game,w=g.world,p=g.currentShop || g.player;
     this.header('Jičín · Czechia','Field map');
     const map=node('canvas');map.className='field-atlas';map.width=w.terrainMini.width;map.height=w.terrainMini.height;
-    map.setAttribute('aria-label','North-up town map showing your position, outposts and discoveries');
+    map.setAttribute('aria-label',t('North-up town map showing your position, outposts and discoveries'));
     this.ui.dialogBody.append(map);
     const ctx=map.getContext('2d'),sx=map.width/w.width,sy=map.height/w.height;
     ctx.drawImage(w.terrainMini,0,0);
@@ -3232,27 +3616,27 @@ class Interface {
     ctx.strokeStyle='#e4dfc7';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(16,map.height-17);ctx.lineTo(16+ruler,map.height-17);ctx.stroke();
     ctx.fillStyle='#f7efd7';ctx.textAlign='right';ctx.font='10px system-ui';ctx.fillText('250 m',16+ruler,map.height-18);
     this.paragraph('North ↑  ·  Amber squares are trading posts. Pale green dots are discovered caches. The turquoise dot is you.');
-    this.paragraph('Blue squares are enterable shops.'+(g.pinned?' Pinned · '+g.pinned.name+' ('+Math.round(dist(g.pinned,p)/2)+' m)':''));
+    this.paragraph(t('Blue squares are enterable shops.')+(g.pinned?' '+t('Pinned · {0} ({1} m)',g.pinned.name,Math.round(dist(g.pinned,p)/2)):''));
     if(g.pinned){
       const info=g.pinned.verification;
-      this.paragraph(info.address+' · '+info.category+' · '+(info.status==='verified'?'Verified business':'Generic game shop'));
+      this.paragraph(info.address+' · '+t(info.category)+' · '+t(info.status==='verified'?'Verified business':'Generic game shop'));
       this.paragraph(info.entrance.note);
       for(const source of info.sources){
-        const row=node('p'),record=node('a',source.label);record.href=source.url;
+        const row=node('p'),record=node('a',t(source.label));record.href=source.url;
         record.target='_blank';record.rel='noopener';row.append(record);this.ui.dialogBody.append(row);
       }
     }
     if(g.cacheSignal){
       const cache=g.cacheSignal.cache;
-      this.paragraph('Radio beacon · '+cache.profile.name+' · '+Math.round(dist(cache,p)/2)+' m away');
+      this.paragraph(t('Radio beacon · {0} · {1} m away',t(cache.profile.name),Math.round(dist(cache,p)/2)));
     }
     this.button('Shop directory',()=>g.open('directory'));
     const journal=g.caches.filter(c=>c.seen);
     const elev=w.heightAt(p.x,p.y);
-    this.paragraph((elev===null?'':Math.round(elev)+' m above sea level · ')+g.landmarks.filter(q=>q.seen).length+
-      ' landmarks visited · '+journal.length+' caches discovered');
+    this.paragraph((elev===null?'':t('{0} m above sea level',Math.round(elev))+' · ')+
+      t('{0} landmarks visited · {1} caches discovered',g.landmarks.filter(q=>q.seen).length,journal.length));
     if(journal.length){
-      const last=g.lastCache || journal.at(-1);this.paragraph(last.profile.name+' — '+last.profile.note);
+      const last=g.lastCache || journal.at(-1);this.paragraph(t(last.profile.name)+' — '+t(last.profile.note));
     }
     this.button('Back',()=>g.open(g.mapFrom),true);
     this.button('Map sources',()=>g.open('sources'));
@@ -3261,14 +3645,14 @@ class Interface {
     const g=this.game;
     this.header('Cartography','Map sources');
     for(const s of g.world.credits || []) {
-      const p=node('p');p.append(document.createTextNode(s.label+' · '+s.note+' '));
+      const p=node('p');p.append(document.createTextNode(s.label+' · '+s.attribution+' · '+t(s.role)+'. '));
       for(const [label,url] of s.links){
-        const a=node('a',label);a.href=url;a.target='_blank';a.rel='noopener';p.append(a,document.createTextNode(' '));
+        const a=node('a',t(label));a.href=url;a.target='_blank';a.rel='noopener';p.append(a,document.createTextNode(' '));
       }
       this.ui.dialogBody.append(p);
     }
     for(const note of g.world.processing)this.paragraph(note);
-    this.paragraph('Playable distances are '+Math.round(WORLD_SCALE*100)+'% of the surveyed distances. The field map shows in-game metres.');
+    this.paragraph(t('Playable distances are {0}% of the surveyed distances. The field map shows in-game metres.',Math.round(WORLD_SCALE*100)));
     this.paragraph('Street furniture outside the mapped point data, roof finishes, parked cars, relief posts, caches and outbreak stories are fictional game scenery.');
     this.button('Back to map',()=>g.open('map'),true);
     this.button('Download source map data',()=>{
@@ -3283,7 +3667,7 @@ class Interface {
     this.paragraph('Choose a storefront to mark it on your map. Game interiors and stock are fictional.');
     const list=node('div',undefined,'shop-list');
     for(const s of [...g.stores].sort((a,b)=>dist(a,pos)-dist(b,pos))){
-      this.row(list,s.name,SHOP_LABELS[s.category]+' · '+Math.round(dist(s,pos)/2)+' m','Pin',()=>{
+      this.row(list,s.name,t(SHOP_LABELS[s.category])+' · '+Math.round(dist(s,pos)/2)+' m','Pin',()=>{
         g.pinned=s;g.open('map');
       },false);
     }
@@ -3292,11 +3676,11 @@ class Interface {
   }
   market(){
     const g=this.game,s=g.currentShop;
-    this.header(SHOP_LABELS[s.category]+'  /  Counter',s.name);
+    this.header(t(SHOP_LABELS[s.category])+'  /  '+t('Counter'),s.name);
     const wallet=node('div',undefined,'wallet');
-    wallet.append(node('span','Your scrap'),node('strong',g.player.cash+' ◈'));
+    wallet.append(node('span',t('Your scrap')),node('strong',g.player.cash+' ◈'));
     this.ui.dialogBody.append(wallet);
-    this.paragraph(s.verification.category+' · '+s.verification.address+'. Stock and prices are fictional.');
+    this.paragraph(t(s.verification.category)+' · '+s.verification.address+'. '+t('Stock and prices are fictional.'));
     if(g.receipt){const msg=node('p',g.receipt,'receipt');msg.setAttribute('role','status');this.ui.dialogBody.append(msg);}
     const list=node('div',undefined,'wares');
     for(const item of storeInventory(s)){
@@ -3304,13 +3688,13 @@ class Interface {
       const row=node('div',undefined,'ware');
       const icon=node('span',item.icon,'ware-icon');icon.setAttribute('aria-hidden','true');
       const detail=node('div',undefined,'ware-copy');
-      detail.append(node('strong',item.title),node('small',item.description));
+      detail.append(node('strong',t(item.title)),node('small',t(item.description)));
       const next=offer.stock?.next?Math.ceil(offer.stock.next-g.seconds):0;
-      detail.append(node('span',offer.limit+' · '+(item.perk?'Permanent':
-        offer.stock.left+'/'+item.stock+' in stock'+(next?' · restock in '+next+'s outdoors':'')),'stock-note'));
+      detail.append(node('span',offer.limit+' · '+(item.perk?t('Permanent'):
+        t('{0}/{1} in stock',offer.stock.left,item.stock)+(next?' · '+t('restock in {0}s outdoors',next):'')),'stock-note'));
       row.append(icon,detail);
-      const buy=this.button(offer.price+' scrap',()=>g.quote(item),false,row);buy.disabled=Boolean(offer.reason);
-      buy.setAttribute('aria-label',item.title+' · '+offer.price+' scrap'+(offer.reason?' · '+offer.reason:''));
+      const buy=this.button(t('{0} scrap',offer.price),()=>g.quote(item),false,row);buy.disabled=Boolean(offer.reason);
+      buy.setAttribute('aria-label',t(item.title)+' · '+t('{0} scrap',offer.price)+(offer.reason?' · '+offer.reason:''));
       if(offer.reason){buy.append(node('small',offer.reason));}
       list.append(row);
     }
@@ -3320,12 +3704,12 @@ class Interface {
   checkout(){
     const g=this.game,order=g.pending;
     this.header(g.currentShop.name,'Confirm purchase');
-    this.paragraph(order.item.title+' · '+order.item.description);
-    this.paragraph((order.item.perk?'Permanent · rank '+(order.level+1)+'/'+PERK_LIMITS[order.item.id]:'For this run')+
-      ' · '+order.price+' scrap');
-    this.paragraph('Balance after purchase · '+(g.player.cash-order.price)+' scrap');
+    this.paragraph(t(order.item.title)+' · '+t(order.item.description));
+    this.paragraph((order.item.perk?t('Permanent · rank {0}/{1}',order.level+1,PERK_LIMITS[order.item.id]):t('For this run'))+
+      ' · '+t('{0} scrap',order.price));
+    this.paragraph(t('Balance after purchase · {0} scrap',g.player.cash-order.price));
     this.button('Cancel',()=>g.open('market'));
-    this.button('Buy for '+order.price+' scrap',()=>g.pay(order),true);
+    this.button(t('Buy for {0} scrap',order.price),()=>g.pay(order),true);
   }
 
   options() {
@@ -3342,18 +3726,18 @@ class Interface {
         }
         g.writeSave();
       });
-      row.append(node('span',label),toggle);this.ui.dialogBody.append(row);
+      row.append(node('span',t(label)),toggle);this.ui.dialogBody.append(row);
     }
     this.button('Back',()=>g.open(g.settingsFrom),true);
   }
   inventory() {
     const g=this.game,p=g.player;
-    this.header(p.kind.name+' equipment','Inventory');
-    this.paragraph(p.heals+'/'+p.carrying+' medkits · Carrying rank '+p.capacity+' · Movement rank '+p.moveLevel+' · '+p.parts+' upgrade parts');
+    this.header(t('{0} equipment',t(p.kind.name)),'Inventory');
+    this.paragraph(t('{0}/{1} medkits · Carrying rank {2} · Movement rank {3} · {4} upgrade parts',p.heals,p.carrying,p.capacity,p.moveLevel,p.parts));
     const list=node('div',undefined,'shop-list');
     for (const [i,w] of p.weapons.entries()) {
       const damage=Math.round(w.spec.damage*(1+w.level*.22));
-      const detail=w.owned?damage+' dmg · '+Math.round(damage/w.spec.delay)+' DPS · '+w.mag+' / '+w.reserve+' rounds · Mk '+(1+w.level)
+      const detail=w.owned?t('{0} dmg · {1} DPS · {2} / {3} rounds · Mk {4}',damage,Math.round(damage/w.spec.delay),w.mag,w.reserve,1+w.level)
         :'Available at supply stations';
       this.row(list,(i+1)+'. '+w.spec.name,detail,i===p.slot?'Equipped':'Equip',()=>{p.equip(i);this.inventory();},
         !w.owned || i===p.slot);
@@ -3364,26 +3748,26 @@ class Interface {
     if(p.perks.jacket)this.button(p.wearJacket?'Remove signal jacket':'Wear signal jacket',()=>{
       g.save.wearJacket=p.wearJacket=!p.wearJacket;g.writeSave();this.inventory();
     });
-    if(p.repairs)this.button('Repair vehicle ('+p.repairs+')',()=>g.repairFromPack()).disabled=!g.repairTarget();
-    if(p.barriers)this.button('Deploy barricade ('+p.barriers+')',()=>g.deployBarrier()).disabled=Boolean(g.inside||p.vehicle||g.barrier);
-    if(p.hydration||p.recovery)this.paragraph([p.hydration?'Water boost '+Math.ceil(p.hydration)+'s':'',p.recovery?'Recovery '+Math.ceil(p.recovery)+'s':''].filter(Boolean).join(' · '));
+    if(p.repairs)this.button(t('Repair vehicle ({0})',p.repairs),()=>g.repairFromPack()).disabled=!g.repairTarget();
+    if(p.barriers)this.button(t('Deploy barricade ({0})',p.barriers),()=>g.deployBarrier()).disabled=Boolean(g.inside||p.vehicle||g.barrier);
+    if(p.hydration||p.recovery)this.paragraph([p.hydration?t('Water boost {0}s',Math.ceil(p.hydration)):'',p.recovery?t('Recovery {0}s',Math.ceil(p.recovery)):''].filter(Boolean).join(' · '));
     this.ui.dialogActions.querySelector('button')?.focus();
   }
   row(parent,title,detail,action,fn,disabled) {
     const row=node('div',undefined,'shop-row'), label=node('div');
-    label.append(node('strong',title),node('small',detail));
+    label.append(node('strong',t(title)),node('small',t(detail)));
     row.append(label);parent.append(row);
     const button=this.button(action,fn,false,row);button.disabled=disabled;return button;
   }
   shop(restoreIndex=-1) {
     const g=this.game,p=g.player,w=p.weapon, station=g.station;
     const scroll=this.ui.overlay.firstElementChild.scrollTop;
-    this.header(p.cash+' scrap',station.name);
+    this.header(t('{0} scrap',p.cash),stationName(station));
     const list=node('div',undefined,'shop-list');
     let index=0;
-    const add=(title,detail,price,available,effect,success=title+' purchased')=>{
+    const add=(title,detail,price,available,effect,success=t('{0} purchased',t(title)))=>{
       const current=index++;
-      const buy=this.row(list,title,detail,price+' scrap',()=>{
+      const buy=this.row(list,title,detail,t('{0} scrap',price),()=>{
         if (!buy.isConnected || g.mode!=='shop' || g.station!==station || p.cash<price || !available) return;
         p.cash-=price;effect();g.notify(success);g.sound.play(515,.14,.07);
         this.shop(current);
@@ -3391,19 +3775,19 @@ class Interface {
     };
     const discount=amount=>Math.round(amount*(p.kind.name==='Engineer'?.8:1));
     const car=p.vehicle || g.nearbyVehicles()[0];
-    add('Medkit','Restores '+p.healing+' health',19,p.heals<p.carrying,()=>p.heals++);
+    add('Medkit',t('Restores {0} health',p.healing),19,p.heals<p.carrying,()=>p.heals++);
     add('Armor plates','Restores up to 38 armor',27,p.armor<p.maxArmor,()=>p.armor=Math.min(p.maxArmor,p.armor+38));
-    add('Ammo crate',w.spec.name+' · '+w.spec.box+' rounds',w.spec.radius?32:17,w.reserve<p.maxAmmo(w),
+    add('Ammo crate',t(w.spec.name)+' · '+t('{0} rounds',w.spec.box),w.spec.radius?32:17,w.reserve<p.maxAmmo(w),
       ()=>w.reserve=Math.min(p.maxAmmo(w),w.reserve+w.spec.box));
-    add('Weapon upgrade',w.spec.name+' · Mk '+(1+w.level)+' / 4 · +22% base damage'+(p.parts?' · part saves '+SUPPLIES.upgradeDiscount+' scrap':''),Math.max(0,discount(52+w.level*36)-(p.parts?SUPPLIES.upgradeDiscount:0)),w.level<3,()=>{w.level++;if(p.parts)p.parts--;});
-    add('Mobility upgrade','Rank '+p.moveLevel+' / 3 · +0.2 km/h walking speed',discount(56+p.moveLevel*42),p.moveLevel<3,()=>p.moveLevel++);
-    add('Capacity upgrade','Rank '+p.capacity+' / 3 · +2 medkits and 25% base reserve',discount(48+p.capacity*35),p.capacity<3,()=>p.capacity++);
-    add('Vehicle repair',car?car.type.name+(car.repair?' · repair queued':' · '+Math.ceil(car.hp)+' / '+car.type.hp+' integrity'):'Bring a damaged vehicle close to the station',
+    add('Weapon upgrade',t('{0} · Mk {1} / 4 · +22% base damage',t(w.spec.name),1+w.level)+(p.parts?' · '+t('part saves {0} scrap',SUPPLIES.upgradeDiscount):''),Math.max(0,discount(52+w.level*36)-(p.parts?SUPPLIES.upgradeDiscount:0)),w.level<3,()=>{w.level++;if(p.parts)p.parts--;});
+    add('Mobility upgrade',t('Rank {0} / 3 · +0.2 km/h walking speed',p.moveLevel),discount(56+p.moveLevel*42),p.moveLevel<3,()=>p.moveLevel++);
+    add('Capacity upgrade',t('Rank {0} / 3 · +2 medkits and 25% base reserve',p.capacity),discount(48+p.capacity*35),p.capacity<3,()=>p.capacity++);
+    add('Vehicle repair',car?t(car.type.name)+' · '+(car.repair?t('repair queued'):t('{0} / {1} integrity',Math.ceil(car.hp),car.type.hp)):'Bring a damaged vehicle close to the station',
       station.type==='garage'?23:33,Boolean(car && car.hp<car.type.hp && car.repair===0),
       ()=>{car.repair=g.seconds+(p.kind.name==='Engineer'?1.2:3);},'Vehicle repair queued');
     for (const [i,weapon] of p.weapons.entries()) {
       if (weapon.owned) continue;
-      add(weapon.spec.name,weapon.spec.mag+'-round magazine · '+weapon.spec.damage+' damage per shot',
+      add(weapon.spec.name,t('{0}-round magazine · {1} damage per shot',weapon.spec.mag,weapon.spec.damage),
         weapon.spec.price,true,()=>{weapon.owned=true;weapon.mag=weapon.spec.mag;weapon.reserve=weapon.spec.box;p.equip(i);});
     }
     this.ui.dialogBody.append(list);
@@ -3422,25 +3806,26 @@ class Interface {
     u.vehicleHud.hidden=!car;
     if (car) { this.text('vehicleText',Math.ceil(car.hp)+' / '+car.type.hp);this.bar('vehicleBar',car.hp,car.type.hp); }
     this.text('phase',h.breakTime>0 && !h.remaining && h.mob.length===0
-      ?'Wave '+(h.wave+1)+' in '+Math.ceil(h.breakTime)+'s':'Wave '+h.wave+' · '+(h.mob.length+h.remaining));
+      ?t('Wave {0} in {1}s',h.wave+1,Math.ceil(h.breakTime)):t('Wave {0} · {1}',h.wave,h.mob.length+h.remaining));
     this.text('timer',timeText(g.seconds));this.text('cash',p.cash);
     const street=g.world.nearest(p.x,p.y,37,road=>Boolean(road.name) && isStreet(road.kind));
     this.text('street',street.edge?.road.name || g.district || 'JIČÍN');
-    this.text('weaponLabel',car?car.type.name:w.spec.name+' · Mk '+(1+w.level));
-    this.text('ammo',car?Math.round(Math.abs(car.v)*3.6/UNITS_PER_METRE)+' km/h':p.reload?'Reloading…':w.mag+' / '+w.reserve);
-    this.text('equipment',p.heals+' medkit'+(p.heals===1?'':'s')+' · '+(g.save.touch?'Pack':'I to open pack'));
+    this.text('weaponLabel',car?t(car.type.name):t('{0} · Mk {1}',t(w.spec.name),1+w.level));
+    this.text('ammo',car?Math.round(Math.abs(car.v)*3.6/UNITS_PER_METRE)+' km/h':p.reload?t('Reloading…'):w.mag+' / '+w.reserve);
+    this.text('equipment',(language==='cs'?t('Medkits: {0}',p.heals):p.heals+' medkit'+(p.heals===1?'':'s'))+' · '+t(g.save.touch?'Pack':'I to open pack'));
     u.banner.hidden=g.bannerTime<=0;this.text('banner',g.banner);
     u.toast.hidden=g.toastTime<=0;this.text('toast',g.toast);
-    const key=g.save.touch?'Use':'E';
+    const key=g.save.touch?t('Use'):'E';
     if(g.inside){
-      const prompt=g.inside.nearCounter(p)?key+' · Browse counter':g.inside.nearExit(p)?key+' · Return to street':'';
+      const prompt=g.inside.nearCounter(p)?key+' · '+t('Browse counter'):g.inside.nearExit(p)?key+' · '+t('Return to street'):'';
       u.prompt.hidden=!prompt;this.text('prompt',prompt);
-      this.text('phase','Shop floor');this.text('timer',SHOP_LABELS[g.currentShop.category]);return;
+      this.text('phase',t('Shop floor'));this.text('timer',t(SHOP_LABELS[g.currentShop.category]));return;
     }
     const store=g.nearbyStore(), station=g.nearbyStation(),cache=g.nearbyCache();
     const parked=car?null:g.nearbyVehicles()[0];
-    const prompt=store?key+' · Enter '+store.name:station && (!car || Math.abs(car.v)<=metricSpeed(4))?key+' · '+station.name
-      :car?key+' · Exit vehicle':cache?key+' · Search '+cache.profile.name:parked?key+' · Drive '+parked.type.name+(parked.alarmReady?' · Shoot to trigger alarm':''):'';
+    const action=store?t('Enter {0}',store.name):station && (!car || Math.abs(car.v)<=metricSpeed(4))?stationName(station)
+      :car?t('Exit vehicle'):cache?t('Search {0}',t(cache.profile.name)):parked?t('Drive {0}',t(parked.type.name))+(parked.alarmReady?' · '+t('Shoot to trigger alarm'):''):'';
+    const prompt=action?key+' · '+action:'';
     u.prompt.hidden=!prompt;this.text('prompt',prompt);
     const ctx=this.mini,W=180,H=145,world=g.world,span=Math.min(world.width,world.height,1150),scale=W/span;
     const left=clamp(p.x-span/2,0,world.width-span),top=clamp(p.y-H/scale/2,0,world.height-H/scale);
@@ -3455,7 +3840,7 @@ class Interface {
       const cache=g.cacheSignal.cache;
       const bx=clamp((cache.x-left)*scale,5,W-5),by=clamp((cache.y-top)*scale,5,H-5);
       disk(ctx,'#24382f',bx,by,5);disk(ctx,'#b7dfcd',bx,by,2.8);
-      if(!g.pinned)this.text('street',Math.round(dist(cache,p)/2)+' m · Radio beacon');
+      if(!g.pinned)this.text('street',Math.round(dist(cache,p)/2)+' m · '+t('Radio beacon'));
     }
     if(g.pinned){
       const gx=clamp((g.pinned.x-left)*scale,4,W-4),gy=clamp((g.pinned.y-top)*scale,4,H-4);
@@ -3501,9 +3886,9 @@ async function benchmarkWorld(game) {
     records.push({location:site.name,frames:frames.length,averageFPS:(frames.length*1000/(previous-start)).toFixed(1),entryMs,worstMs:frames.at(-1).toFixed(1),zombies:count,p50ms:percentile(.5),p95ms:percentile(.95),p99ms:percentile(.99)});
   }
   game.open('pause');game.hud.header('Expanded world check','Benchmark');
-  game.hud.paragraph(checks.sites+' supply sites · '+checks.blocked+' blocked · '+checks.unreachable+' disconnected · '+checks.quadrants.size+'/4 quadrants covered.');
-  for(const record of records)game.hud.paragraph(record.location+' · '+record.zombies+' zombies · '+record.frames+' frames · '+record.averageFPS+' FPS average · '+record.entryMs+' ms to enter · median '+record.p50ms+' ms · p95 '+record.p95ms+' ms · p99 '+record.p99ms+' ms · longest frame '+record.worstMs+' ms');
-  game.hud.paragraph(world.tiles.size+' resident terrain chunks. The moving sample follows the street at the third site.');
+  game.hud.paragraph(t('Supply sites: {0} · Blocked: {1} · Disconnected: {2} · Quadrants covered: {3}/4.',checks.sites,checks.blocked,checks.unreachable,checks.quadrants.size));
+  for(const [i,record] of records.entries())game.hud.paragraph(t('{0} · {1} zombies · {2} frames · {3} FPS average · {4} ms to enter · median {5} ms · p95 {6} ms · p99 {7} ms · longest frame {8} ms',stationName(testSites[i]),record.zombies,record.frames,record.averageFPS,record.entryMs,record.p50ms,record.p95ms,record.p99ms,record.worstMs));
+  game.hud.paragraph(t('{0} resident terrain chunks. The moving sample follows the street at the third site.',world.tiles.size));
   game.hud.button('Return to menu',()=>{game.sound.enabled=game.save.sound;game.reset();game.open('menu');},true);
   console.table(records);
 }
@@ -3522,14 +3907,19 @@ async function boot() {
     }catch{map.navigationGraph=null;}
   }
   const game = new Game(map);
+  onLanguageChange=()=>game.hud.roster();
   for(const key of ['start','settings','mapMenu'])$(key).disabled=false;
   if(new URLSearchParams(location.search).get('benchmark')==='1') benchmarkWorld(game).catch(console.error);
 } catch (error) {
   console.error(error);
   $('start').disabled=true;
   $('settings').disabled=true;
-  $('classDetail').textContent='The embedded map could not be loaded. Reopen the original index.html file and try again.';
+  showMapLoadError();
+  onLanguageChange=showMapLoadError;
  }
+}
+function showMapLoadError() {
+  $('classDetail').textContent=t('The embedded map could not be loaded. Reopen the original index.html file and try again.');
 }
 boot();
 </script>

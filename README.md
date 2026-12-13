@@ -1,5 +1,7 @@
 # Jičín Zombie Survival
 
+[Česky](README.cs.md)
+
 A top-down survival game set in Jičín, Czechia. Explore the streets, scavenge supplies, drive parked cars, and survive waves of zombies.
 
 ## Download
@@ -20,6 +22,10 @@ xdg-open ./index.html
 In File Explorer, right-click the ZIP and choose **Extract All**. Open the extracted folder, then double-click `index.html`. If it opens in an editor, right-click the file, choose **Open with**, and select Edge, Firefox, or Chrome.
 
 On either system, select a survivor and click **Begin survival**. The map and game code are bundled in `index.html`, so you can play offline after downloading. The game runs directly in the browser without installation or a local server.
+
+## Language
+
+Choose English or Czech in the main menu. The game remembers your choice if browser storage is available.
 
 ## Controls
 
