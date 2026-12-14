@@ -6,6 +6,8 @@ A top-down survival game set in Jičín, Czechia. Explore the streets, scavenge 
 
 ## Download
 
+**Game file:** [index.html](index.html). On GitHub, choose **Download raw file**, then open the downloaded file in your browser. You can also use the ZIP below.
+
 1. [Download the latest ZIP](https://github.com/kebbskykebab-design/jicin-zombie-survival/archive/refs/heads/main.zip). No GitHub account is needed.
 2. Extract the ZIP and open `index.html` in your browser.
 
